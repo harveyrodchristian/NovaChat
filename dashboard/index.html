@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaChat - Dev Workspace & Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Dev Operations & Service Monitor -->
+        <aside class="sidebar dev-panel">
+            <div class="panel-header">
+                <div class="logo-glow"></div>
+                <h2>NovaOps Center</h2>
+                <p>System Architecture & Services</p>
+            </div>
+            
+            <div class="service-list">
+                <h3>Backend Microservices</h3>
+                <div class="service-item" id="srv-auth">
+                    <span class="status-indicator running"></span>
+                    <div class="service-info">
+                        <span class="service-name">Auth Service</span>
+                        <span class="service-detail">Port 8081 | JWT / Argon2id</span>
+                    </div>
+                </div>
+                <div class="service-item" id="srv-messaging">
+                    <span class="status-indicator running"></span>
+                    <div class="service-info">
+                        <span class="service-name">Messaging Gateway</span>
+                        <span class="service-detail">Port 8082 | WebSockets</span>
+                    </div>
+                </div>
+                <div class="service-item" id="srv-ai">
+                    <span class="status-indicator running"></span>
+                    <div class="service-info">
+                        <span class="service-name">AI Assistant Service</span>
+                        <span class="service-detail">Port 8083 | Gemini API</span>
+                    </div>
+                </div>
+
+                <h3>Data Store Infrastructure</h3>
+                <div class="service-item" id="srv-postgres">
+                    <span class="status-indicator connected"></span>
+                    <div class="service-info">
+                        <span class="service-name">PostgreSQL DB</span>
+                        <span class="service-detail">Port 5432 | Primary SQL</span>
+                    </div>
+                </div>
+                <div class="service-item" id="srv-redis">
+                    <span class="status-indicator connected"></span>
+                    <div class="service-info">
+                        <span class="service-name">Redis Cache & Pub/Sub</span>
+                        <span class="service-detail">Port 6379 | WS Sessions</span>
+                    </div>
+                </div>
+                <div class="service-item" id="srv-elastic">
+                    <span class="status-indicator connected"></span>
+                    <div class="service-info">
+                        <span class="service-name">Elasticsearch</span>
+                        <span class="service-detail">Port 9200 | Log & Chat Search</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Diagram Trigger -->
+            <div class="infra-footer">
+                <div class="architecture-diagram-btn" onclick="toggleDiagram()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="6" height="6" rx="1" />
+                        <rect x="16" y="2" width="6" height="6" rx="1" />
+                        <rect x="9" y="16" width="6" height="6" rx="1" />
+                        <path d="M5 8v5h9v3" />
+                        <path d="M19 8v5H14" />
+                    </svg>
+                    <span>View Architecture</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Window: Simulator (Left-Center) & Terminal (Right/Bottom) -->
+        <main class="main-content">
+            <!-- Simulated Mobile App Client -->
+            <section class="simulator-section">
+                <div class="mock-device">
+                    <div class="device-notch"></div>
+                    <div class="device-screen">
+                        <!-- App Login Screen -->
+                        <div class="app-view" id="view-login">
+                            <div class="login-decor">
+                                <div class="decor-circle circle-1"></div>
+                                <div class="decor-circle circle-2"></div>
+                            </div>
+                            <div class="login-header">
+                                <div class="app-logo">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                    </svg>
+                                </div>
+                                <h1>NovaChat</h1>
+                                <p>Conversations That Grow.</p>
+                            </div>
+                            <div class="login-form">
+                                <div class="input-group">
+                                    <input type="text" id="login-username" value="Developer" placeholder="Enter username..." required>
+                                    <label>Username</label>
+                                </div>
+                                <button onclick="launchMockApp()" class="btn-primary">Launch Simulator</button>
+                            </div>
+                        </div>
+
+                        <!-- Main Chat Screen -->
+                        <div class="app-view hidden" id="view-chat">
+                            <!-- Chat Header -->
+                            <header class="chat-header">
+                                <div class="user-meta">
+                                    <div class="avatar-glow">
+                                        <div class="avatar">A</div>
+                                    </div>
+                                    <div class="name-status">
+                                        <h4>Alice</h4>
+                                        <span class="status-online"><span class="pulse-dot"></span>Online</span>
+                                    </div>
+                                </div>
+                                <!-- Connection Streak Widget -->
+                                <div class="streak-widget">
+                                    <div class="streak-fire">
+                                        <svg class="fire-icon" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z" />
+                                            <path d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                                        </svg>
+                                    </div>
+                                    <span id="streak-counter">7 Days</span>
+                                </div>
+                            </header>
+
+                            <!-- Messages Area -->
+                            <div class="chat-messages" id="chat-messages-container">
+                                <div class="date-divider">Today</div>
+                                <div class="message received">
+                                    <div class="msg-bubble">
+                                        Hey! Let's get the NovaChat project started! 🚀
+                                        <span class="msg-time">10:15 AM</span>
+                                    </div>
+                                </div>
+                                <div class="message sent">
+                                    <div class="msg-bubble">
+                                        Sounds good! I'm creating the repositories and local containers now.
+                                        <span class="msg-time">10:16 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Assistant Suggestions Bar -->
+                            <div class="ai-suggestions-row">
+                                <span class="ai-label">AI suggestions:</span>
+                                <div class="suggestions-container" id="suggestions-list">
+                                    <button class="suggest-btn" onclick="useSuggestion(this)">Awesome! Let's do it.</button>
+                                    <button class="suggest-btn" onclick="useSuggestion(this)">What's our streak count? 🔥</button>
+                                    <button class="suggest-btn" onclick="useSuggestion(this)">Is E2EE set up yet?</button>
+                                </div>
+                            </div>
+
+                            <!-- Message Footer Input -->
+                            <footer class="chat-footer">
+                                <div class="input-area">
+                                    <input type="text" id="chat-input-field" placeholder="Write a secure message..." onkeydown="handleChatSubmit(event)">
+                                    <button class="btn-send" onclick="sendChatMessage()">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Developer Operations Logs Terminal -->
+            <section class="dev-terminal-section">
+                <div class="terminal-card">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <h3>Real-time Microservices Terminal</h3>
+                        <div class="terminal-actions">
+                            <button onclick="clearTerminal()" class="btn-text">Clear</button>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="terminal-logs">
+                        <div class="log-line system">[SYSTEM] Developer environment dashboard initialized. Waiting for WebSocket connection...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Pane: AI Operations Panel & Interactive Details -->
+        <aside class="right-pane ai-copilot">
+            <div class="panel-header">
+                <h2>AI Assistant Hub</h2>
+                <p>Gemini LLM API Operations</p>
+            </div>
+
+            <div class="ai-card">
+                <h3>Conversation Recap (AI Summary)</h3>
+                <p class="card-desc">Generates a concise breakdown of this chat using the local AI Service module.</p>
+                <button class="btn-secondary" onclick="generateAISummary()">Generate Chat Recap</button>
+                <div class="ai-response-box hidden" id="summary-response">
+                    <strong class="glow-title">Chat Recap Summary:</strong>
+                    <p id="summary-text" class="response-text"></p>
+                    <ul id="summary-points" class="response-list"></ul>
+                </div>
+            </div>
+
+            <div class="ai-card">
+                <h3>Message Translation</h3>
+                <p class="card-desc">Translates messages on-the-fly to simulate multi-language chat support.</p>
+                <div class="translation-inputs">
+                    <input type="text" id="translate-input" placeholder="Select or type text...">
+                    <div class="lang-actions">
+                        <button onclick="translateText('Spanish')" class="btn-chip">Spanish</button>
+                        <button onclick="translateText('French')" class="btn-chip">French</button>
+                    </div>
+                </div>
+                <div class="ai-response-box hidden" id="translation-response">
+                    <strong class="glow-title">Translation Output:</strong>
+                    <p id="translated-text" class="response-text"></p>
+                </div>
+            </div>
+
+            <div class="ai-card">
+                <h3>Gamification Engine</h3>
+                <p class="card-desc">Simulates connection streaks. Streaks levels up friendship tier multipliers.</p>
+                <div class="streak-info-box">
+                    <div class="info-row">
+                        <span>Friendship Tier:</span>
+                        <strong id="friendship-tier" class="rank-badge bronze">Bronze Buddies</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Multiplier:</span>
+                        <strong id="streak-multiplier">1.0x XP</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Streak Freeze:</span>
+                        <strong id="streak-freeze-count">1 Active</strong>
+                    </div>
+                </div>
+                <button class="btn-secondary" onclick="triggerStreakIncrease()">Trigger Daily Chat (Simulate Streak +1 Day)</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal: Architecture Diagram Overlay -->
+    <div class="modal-overlay hidden" id="arch-modal" onclick="toggleDiagram()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>NovaChat Microservices System Architecture</h2>
+                <button class="close-btn" onclick="toggleDiagram()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- SVG Architecture flow representation -->
+                <svg viewBox="0 0 800 500" class="arch-svg">
+                    <defs>
+                        <linearGradient id="glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#8b5cf6" />
+                            <stop offset="100%" stop-color="#3b82f6" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Columns/Layers Background guides -->
+                    <rect x="10" y="60" width="160" height="380" fill="rgba(255,255,255,0.02)" rx="8" />
+                    <text x="90" y="40" fill="rgba(255,255,255,0.3)" text-anchor="middle" font-size="12">CLIENT LAYER</text>
+
+                    <rect x="220" y="60" width="360" height="380" fill="rgba(255,255,255,0.02)" rx="8" />
+                    <text x="400" y="40" fill="rgba(255,255,255,0.3)" text-anchor="middle" font-size="12">BACKEND SERVICES (GO)</text>
+
+                    <rect x="630" y="60" width="160" height="380" fill="rgba(255,255,255,0.02)" rx="8" />
+                    <text x="710" y="40" fill="rgba(255,255,255,0.3)" text-anchor="middle" font-size="12">DATA STORES</text>
+
+                    <!-- Client node -->
+                    <rect x="30" y="180" width="120" height="80" rx="6" fill="#1e1e38" stroke="url(#glow-grad)" stroke-width="2" />
+                    <text x="90" y="220" fill="white" font-weight="bold" text-anchor="middle">Flutter App</text>
+                    <text x="90" y="240" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle">iOS/Android/Web</text>
+
+                    <!-- Gateway API / Load Balancer -->
+                    <rect x="240" y="195" width="80" height="50" rx="6" fill="#1b2a47" stroke="#3b82f6" />
+                    <text x="280" y="220" fill="white" font-size="11" font-weight="bold" text-anchor="middle">Gateway API</text>
+                    <text x="280" y="235" fill="rgba(255,255,255,0.5)" font-size="9" text-anchor="middle">Port 80</text>
+
+                    <!-- Go Microservices -->
+                    <rect x="370" y="90" width="160" height="50" rx="6" fill="#241a3d" stroke="#8b5cf6" />
+                    <text x="450" y="115" fill="white" font-size="11" font-weight="bold" text-anchor="middle">Auth Service (Go)</text>
+                    <text x="450" y="130" fill="#a78bfa" font-size="9" text-anchor="middle">Port 8081 | JWT & Crypt</text>
+
+                    <rect x="370" y="195" width="160" height="50" rx="6" fill="#11293a" stroke="#0ea5e9" />
+                    <text x="450" y="220" fill="white" font-size="11" font-weight="bold" text-anchor="middle">Messaging Service (Go)</text>
+                    <text x="450" y="235" fill="#38bdf8" font-size="9" text-anchor="middle">Port 8082 | WS, Signal E2EE</text>
+
+                    <rect x="370" y="300" width="160" height="50" rx="6" fill="#1b2a24" stroke="#10b981" />
+                    <text x="450" y="325" fill="white" font-size="11" font-weight="bold" text-anchor="middle">AI Service (Go)</text>
+                    <text x="450" y="340" fill="#34d399" font-size="9" text-anchor="middle">Port 8083 | LLM Summaries</text>
+
+                    <!-- Databases -->
+                    <rect x="650" y="90" width="120" height="50" rx="6" fill="#1e293b" stroke="#64748b" />
+                    <text x="710" y="115" fill="white" font-size="11" text-anchor="middle">PostgreSQL</text>
+                    <text x="710" y="130" fill="rgba(255,255,255,0.5)" font-size="9" text-anchor="middle">Port 5432</text>
+
+                    <rect x="650" y="195" width="120" height="50" rx="6" fill="#3b1e1e" stroke="#ef4444" />
+                    <text x="710" y="220" fill="white" font-size="11" text-anchor="middle">Redis (Cache)</text>
+                    <text x="710" y="235" fill="rgba(255,255,255,0.5)" font-size="9" text-anchor="middle">Port 6379</text>
+
+                    <rect x="650" y="300" width="120" height="50" rx="6" fill="#3b2d18" stroke="#f59e0b" />
+                    <text x="710" y="325" fill="white" font-size="11" text-anchor="middle">Elasticsearch</text>
+                    <text x="710" y="340" fill="rgba(255,255,255,0.5)" font-size="9" text-anchor="middle">Port 9200</text>
+
+                    <!-- Connection Lines / Flow paths -->
+                    <!-- Client to Gateway -->
+                    <path d="M150 220 H240" stroke="url(#glow-grad)" stroke-width="2" marker-end="url(#arrow)" />
+                    <!-- Gateway to Auth -->
+                    <path d="M280 195 V115 H370" stroke="#3b82f6" stroke-dasharray="4" stroke-width="1.5" />
+                    <!-- Gateway to Messaging -->
+                    <path d="M320 220 H370" stroke="#0ea5e9" stroke-width="2" />
+                    <!-- Gateway to AI -->
+                    <path d="M280 245 V325 H370" stroke="#10b981" stroke-dasharray="4" stroke-width="1.5" />
+
+                    <!-- Auth to Postgres -->
+                    <path d="M530 115 H650" stroke="#64748b" stroke-width="1.5" />
+                    <!-- Messaging to Redis -->
+                    <path d="M530 220 H650" stroke="#ef4444" stroke-width="1.5" />
+                    <!-- Messaging to Postgres -->
+                    <path d="M530 210 Q590 160 650 120" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2" />
+                    <!-- AI to Elasticsearch & Postgres -->
+                    <path d="M530 325 H650" stroke="#f59e0b" stroke-width="1.5" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Entry -->
+    <script src="app.js"></script>
+</body>
+</html>
